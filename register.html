@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account — Aureum Luxe</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div id="toast-container" class="toast-container"></div>
+
+<div class="page-wrapper">
+  <div class="auth-card" style="max-width:560px;">
+
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-icon">🚀</div>
+      <div class="brand-name">Aureum Luxe Portal</div>
+      <div class="brand-sub">Signature Concierge 2025</div>
+    </div>
+
+    <!-- Step Indicator -->
+    <div>
+      <div class="step-indicator">
+        <div class="step-dot active" id="step-1">1</div>
+        <div class="step-line" id="line-1"></div>
+        <div class="step-dot" id="step-2">2</div>
+        <div class="step-line" id="line-2"></div>
+        <div class="step-dot" id="step-3">3</div>
+      </div>
+      <div class="d-flex justify-content-between px-1" style="margin-top:4px;">
+        <span class="step-label">Account</span>
+        <span class="step-label">Personal</span>
+        <span class="step-label">Security</span>
+      </div>
+    </div>
+
+    <!-- Form Heading -->
+    <div class="form-heading mt-4">
+      <h2 id="step-title">Create your account</h2>
+      <p id="step-desc">Start your journey with Aureum Luxe membership</p>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="register-form">
+
+      <!-- STEP 1: Account Info -->
+      <div id="step-panel-1">
+        <div class="mb-form">
+          <label class="form-label">Full Name</label>
+          <div class="input-wrapper">
+            <i class="fa fa-user input-icon"></i>
+            <input type="text" id="fullname" class="form-control" placeholder="John Doe"/>
+          </div>
+          <div class="field-error" id="err-fullname" style="display:none;"></div>
+        </div>
+        <div class="mb-form">
+          <label class="form-label">Email Address</label>
+          <div class="input-wrapper">
+            <i class="fa fa-envelope input-icon"></i>
+            <input type="email" id="email" class="form-control" placeholder="john@example.com"/>
+          </div>
+          <div class="field-error" id="err-email" style="display:none;"></div>
+        </div>
+        <div class="mb-form">
+          <label class="form-label">Username</label>
+          <div class="input-wrapper">
+            <i class="fa fa-at input-icon"></i>
+            <input type="text" id="username" class="form-control" placeholder="johndoe123"/>
+          </div>
+          <div class="field-error" id="err-username" style="display:none;"></div>
+        </div>
+        <button class="btn-primary-custom mt-2" onclick="goStep(2)">
+          <span class="btn-text">Continue <i class="fa fa-arrow-right ms-1"></i></span>
+          <span class="btn-loader"><span class="spinner"></span></span>
+        </button>
+      </div>
+
+      <!-- STEP 2: Personal Info -->
+      <div id="step-panel-2" style="display:none;">
+        <div class="row g-3 mb-form">
+          <div class="col-6">
+            <label class="form-label">Age</label>
+            <div class="input-wrapper">
+              <i class="fa fa-cake-candles input-icon"></i>
+              <input type="number" id="age" class="form-control" placeholder="22" min="16" max="60"/>
+            </div>
+            <div class="field-error" id="err-age" style="display:none;"></div>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Date of Birth</label>
+            <div class="input-wrapper">
+              <i class="fa fa-calendar input-icon"></i>
+              <input type="date" id="dob" class="form-control"/>
+            </div>
+            <div class="field-error" id="err-dob" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="mb-form">
+          <label class="form-label">Contact Number</label>
+          <div class="input-wrapper">
+            <i class="fa fa-phone input-icon"></i>
+            <input type="tel" id="contact" class="form-control" placeholder="+91 98765 43210"/>
+          </div>
+          <div class="field-error" id="err-contact" style="display:none;"></div>
+        </div>
+        <div class="mb-form">
+          <label class="form-label">Gender</label>
+          <div class="input-wrapper">
+            <i class="fa fa-venus-mars input-icon"></i>
+            <select id="gender" class="form-select">
+              <option value="">Select gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+              <option value="prefer_not">Prefer not to say</option>
+            </select>
+          </div>
+          <div class="field-error" id="err-gender" style="display:none;"></div>
+        </div>
+        <div class="mb-form">
+          <label class="form-label">City / Location</label>
+          <div class="input-wrapper">
+            <i class="fa fa-location-dot input-icon"></i>
+            <input type="text" id="city" class="form-control" placeholder="Chennai, Tamil Nadu"/>
+          </div>
+        </div>
+        <div class="d-flex gap-2 mt-2">
+          <button class="btn-outline-custom" style="flex:0 0 auto;width:auto;padding:0.9rem 1.5rem;" onclick="goStep(1)">
+            <i class="fa fa-arrow-left"></i>
+          </button>
+          <button class="btn-primary-custom" onclick="goStep(3)">
+            <span class="btn-text">Continue <i class="fa fa-arrow-right ms-1"></i></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Security -->
+      <div id="step-panel-3" style="display:none;">
+        <div class="mb-form">
+          <label class="form-label">Password</label>
+          <div class="input-wrapper">
+            <i class="fa fa-lock input-icon"></i>
+            <input type="password" id="password" class="form-control" placeholder="Min 8 characters" oninput="checkStrength(this.value)"/>
+            <i class="fa fa-eye input-eye" onclick="togglePass('password', this)"></i>
+          </div>
+          <div class="strength-bar mt-2">
+            <div class="strength-segment" id="seg1"></div>
+            <div class="strength-segment" id="seg2"></div>
+            <div class="strength-segment" id="seg3"></div>
+            <div class="strength-segment" id="seg4"></div>
+          </div>
+          <div class="strength-label" id="strength-label">Enter a password</div>
+          <div class="field-error" id="err-password" style="display:none;"></div>
+        </div>
+        <div class="mb-form">
+          <label class="form-label">Confirm Password</label>
+          <div class="input-wrapper">
+            <i class="fa fa-lock input-icon"></i>
+            <input type="password" id="confirm-password" class="form-control" placeholder="Re-enter password"/>
+            <i class="fa fa-eye input-eye" onclick="togglePass('confirm-password', this)"></i>
+          </div>
+          <div class="field-error" id="err-confirm" style="display:none;"></div>
+        </div>
+        <div class="mb-form">
+          <label class="form-label">College / Organization</label>
+          <div class="input-wrapper">
+            <i class="fa fa-building-columns input-icon"></i>
+            <input type="text" id="college" class="form-control" placeholder="Anna University"/>
+          </div>
+        </div>
+        <div class="d-flex gap-2 mt-2">
+          <button class="btn-outline-custom" style="flex:0 0 auto;width:auto;padding:0.9rem 1.5rem;" onclick="goStep(2)">
+            <i class="fa fa-arrow-left"></i>
+          </button>
+          <button class="btn-primary-custom" id="submit-btn" onclick="submitRegister()">
+            <span class="btn-text"><i class="fa fa-user-plus me-1"></i> Create Account</span>
+            <span class="btn-loader"><span class="spinner"></span></span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="divider">or</div>
+    <p class="text-center" style="font-size:0.87rem;color:var(--text-secondary);">
+      Already have an account? <a href="login.html" class="auth-link">Sign In</a>
+    </p>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="js/firebase-init.js"></script>
+<script type="module" src="js/register.js"></script>
+</body>
+</html>
